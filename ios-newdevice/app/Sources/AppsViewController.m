@@ -130,7 +130,7 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-    return @"勾选后点右上角保存。切换环境只处理勾选的应用。Safari 只备份/清理不注入。原始环境不注入 PrizePicks；新机环境延迟注入全身份。";
+    return @"勾选后点右上角保存。切换环境只处理勾选的应用。Safari 只备份/清理不注入。Venmo 仅 IDFA/IDFV + akc；PrizePicks 新机环境延迟全身份。";
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {

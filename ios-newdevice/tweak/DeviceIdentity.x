@@ -58,12 +58,6 @@ static NSData *NDHexDataFromUDID(NSString *udid) {
     }
     return %orig;
 }
-- (NSString *)name {
-    NDTweakState *st = [NDTweakState shared];
-    if ([st shouldSpoof] && st.profile.DeviceName.length) return st.profile.DeviceName;
-    if ([st shouldSpoof] && st.profile.Model.length) return st.profile.Model;
-    return %orig;
-}
 %end
 %end // NDDeviceIdentityVenmo
 
@@ -387,7 +381,7 @@ static CFTypeRef hooked_MGCopyAnswerWithError(CFStringRef key, void *errOut) {
         }
     };
 
-    // Venmo: delayed IDFA/name + MG whitelist (serial/UDID/IMEI/WiFi). No sysctl.
+    // Venmo: delayed IDFA/IDFV only. No MG / UIDevice.name (SIGBUS scroll / MGGetBoolAnswer).
     if (NDIsVenmoHost()) {
         NDRunVenmoSafeObjCHooksAfterReady(^{
             @try {
@@ -396,9 +390,8 @@ static CFTypeRef hooked_MGCopyAnswerWithError(CFStringRef key, void *errOut) {
                 BOOL amgOwns = NDAmgDylibLoaded();
                 if (!amgOwns) {
                     %init(NDDeviceIdentityVenmo);
-                    installGestalt();
                 }
-                writeIdentityMarker(amgOwns, !amgOwns);
+                writeIdentityMarker(amgOwns, NO);
             } @catch (__unused NSException *ex) {
             }
         });

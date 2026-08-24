@@ -139,6 +139,7 @@ static int hooked_getifaddrs(struct ifaddrs **ifap) {
 %ctor {
     NDRunAfterUIKitReady(^{
         [[NDTweakState shared] reload];
+        if (NDIsVenmoHost()) return;
         if (NDIsPrizePicksHost() && ![[NDTweakState shared] shouldSpoof]) return;
         %init(NDNetworkInfo);
         if (NDIsSystemIdentityHost() || NDIsPrizePicksHost()) return;

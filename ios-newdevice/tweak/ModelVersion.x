@@ -219,7 +219,9 @@ static int hooked_uname(struct utsname *buf) {
 }
 
 %ctor {
-    // ObjC model/systemVersion/carrier go into target apps (Venmo delayed, pz on first main turn).
+    // Venmo: IDFA/IDFV + akc only — skip model/systemVersion/carrier ObjC hooks.
+    if (NDIsVenmoHost()) return;
+    // ObjC model/systemVersion/carrier go into target apps (pz on first main turn).
     // sysctl/uname stay SpringBoard/CommCenter only — SIGILL in Venmo/pz on iOS 18 + ElleKit.
     NDRunAfterUIKitReady(^{
         [[NDTweakState shared] reload];
